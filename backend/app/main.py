@@ -1,17 +1,16 @@
-# backend/app/main.py
-
 from fastapi import FastAPI
-from app.routes.config import router as config_router
-from app.routes.dashboard import router as dashboard_router
-from app.routes.webhook import router as webhook_router
+from fastapi.middleware.cors import CORSMiddleware
+from app.routes import dashboard, ai
 
-app = FastAPI(title="Jira Intelligence Platform")
+app = FastAPI()
 
-app.include_router(config_router, prefix="/api")
-app.include_router(dashboard_router, prefix="/api")
-app.include_router(webhook_router, prefix="/api")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-
-@app.get("/")
-def health():
-    return {"status": "running"}
+app.include_router(dashboard.router)
+app.include_router(ai.router)
