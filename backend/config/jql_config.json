@@ -1,0 +1,23 @@
+// backend/app/config/jql_config.json
+{
+  "scrum": {
+    "committed": "project = SCRUM AND sprint in openSprints()",
+    "completed": "project = SCRUM AND status = Done",
+    "scope_change": "project = SCRUM AND created >= startOfSprint()"
+  },
+  "kanban": {
+    "wip": "project = KANBAN AND status NOT IN (Done)",
+    "done": "project = KANBAN AND status = Done"
+  },
+  "itsm": {
+    "incidents": "project = ITSM AND issuetype = Incident",
+    "sla_breach": "SLA = breached()"
+  },
+  "governance": {
+    "delayed": "duedate < now() AND status != Done",
+    "blocked": "status = Blocked"
+  },
+  "compliance": {
+    "open_controls": "project = COMP AND status != Done"
+  }
+}
